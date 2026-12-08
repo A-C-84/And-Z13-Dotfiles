@@ -25,12 +25,13 @@
   systemd.sleep.settings.Sleep.HibernateDelaySec = "3h";
 
   services = {
-   # fprintd.enable = true; # enroll fingerprints with: fprintd-enroll
+    fprintd.enable = false; # enroll fingerprints with: fprintd-enroll
 
     logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
 
     upower = {
       enable = true;
+      usePercentageForPolicy = true;
       percentageAction = 5;
       criticalPowerAction = "Hibernate";
     };
@@ -41,7 +42,9 @@
         CPU_DRIVER_OPMODE_ON_BAT = "active";
         CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
         CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
-        RADEON_DPM_PERF_LEVEL_ON_BAT = "low";
+       # RADEON_DPM_PERF_LEVEL_ON_BAT = "low";
+        AMDGPU_ABM_LEVEL_ON_BAT = 3;   # 0=off, 1=basso, 2=medio, 3=alto
+        AMDGPU_ABM_LEVEL_ON_AC  = 0;
         PLATFORM_PROFILE_ON_BAT = "low-power";
         # Battery charge thresholds: start charging at 15%, stop at 85%
         # (original upstream values: 30/80).
@@ -66,7 +69,7 @@
           ];
           config = ''
             (defalias
-              fn (layer-toggle function)
+              fn (layer-while-held function)
             )
             (defsrc
               grv  1  2  3  4  5  6  7  8  9  0  -  =  bspc
