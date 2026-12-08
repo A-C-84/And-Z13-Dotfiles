@@ -34,6 +34,7 @@
       tree
       unzip
       watch
+      util-linux
     ];
 
     programs = {
