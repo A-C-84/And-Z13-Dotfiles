@@ -31,6 +31,23 @@ install:
 		--write-efi-boot-entries \
 		--flake '.#$(host)' \
 		--disk main '$(disk)'
+    @echo ""
+	@echo "==============================================================="
+	@echo " Installation complete. IMPORTANT — before using the system:"
+	@echo ""
+	@echo "  1. Reboot into the newly installed system."
+	@echo "  2. Log in as your user, open a terminal, and run:"
+	@echo ""
+	@echo "       git clone https://github.com/A-C-84/And-Z13-Dotfiles.git ~/Projects/dotfiles"
+	@echo "       cd ~/Projects/dotfiles"
+	@echo "       make switch host=$(host)"
+	@echo ""
+	@echo " Reason: modules/dotfiles/default.nix hardcodes the checkout path"
+	@echo " to ~/Projects/dotfiles. Until the repo lives there, Home Manager's"
+	@echo " symlinks to the dotfiles are broken and niri/zsh/bat/etc. will"
+	@echo " not load their configurations."
+	@echo "==============================================================="
+	@echo ""
 
 ssh-keygen:
 	ssh-tpm-keygen
