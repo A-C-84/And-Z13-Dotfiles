@@ -25,7 +25,7 @@
   systemd.sleep.settings.Sleep.HibernateDelaySec = "3h";
 
   services = {
-    fprintd.enable = true; # enroll fingerprints with: fprintd-enroll
+   # fprintd.enable = true; # enroll fingerprints with: fprintd-enroll
 
     logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
 
