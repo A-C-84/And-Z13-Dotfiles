@@ -16,7 +16,7 @@
     file
     # gcc      # REMOVED: C compiler (unused)
     # gnumake  # REMOVED: make (unused)
-    killall
+    psmisc # fornisce killall
     python3
   ];
 
