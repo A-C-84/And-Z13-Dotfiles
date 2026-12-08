@@ -11,6 +11,9 @@ cat /sys/devices/system/cpu/cpu*/cpufreq/energy_performance_preference 2>/dev/nu
 echo "===== GPU ====="
 cat /sys/class/drm/card*/device/power_dpm_force_performance_level 2>/dev/null
 
+echo "===== GPU ABM ====="
+cat /sys/class/drm/card*/device/amdgpu/panel_power_savings 2>/dev/null
+
 echo "===== Platform ====="
 cat /sys/firmware/acpi/platform_profile 2>/dev/null
 
