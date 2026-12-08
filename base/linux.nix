@@ -163,13 +163,10 @@ in
   # time.timeZone = "Asia/Ho_Chi_Minh";  # upstream
 
   i18n = {
-    defaultLocale = "it_IT.UTF-8";
-    # defaultLocale = "en_US.UTF-8";  # upstream
-    # ADDED: Italian keyboard layout for the text consoles (TTYs).
-    # Without it, accent keys are unreachable in rescue situations.
-    # The graphical session is handled separately by niri.
-    console.keyMap = "it";
+  defaultLocale = "it_IT.UTF-8";
   };
+
+  console.keyMap = "it";
 
   # DONE: decisions applied.
   #  - REMOVED openssh (inbound-only daemon; outgoing ssh needs nothing
